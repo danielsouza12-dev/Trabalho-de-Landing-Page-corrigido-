@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leia Mais 📚 | Livraria Online</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: cadetblue;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: teal;
+            color: white;
+            padding: 8px 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        .topo-flex {
+            max-width: 1140px;
+            margin: 0 auto 6px auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-cesta {
+            background-color: #004d4d;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-cesta:hover {
+            background-color: #003333;
+        }
+
+        .menu-navegacao {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .link-nav {
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 3px 9px;
+            border-radius: 14px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .link-nav:hover {
+            background-color: #ffd166;
+            color: teal;
+            border-color: #ffd166;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .secao-pagina {
+            background-color: #f0f9f9;
+            border-radius: 16px;
+            padding: 30px 22px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            scroll-margin-top: 90px;
+        }
+
+        .cabecalho-secao {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #cce6e6;
+        }
+
+        .cabecalho-secao span {
+            display: inline-block;
+            background-color: teal;
+            color: white;
+            font-size: 0.72rem;
+            padding: 3px 12px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cabecalho-secao h2 {
+            color: teal;
+            font-size: 1.75rem;
+            margin-bottom: 6px;
+        }
+
+        .cabecalho-secao p {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        .banner-secao-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            align-items: center;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #d1e7e7;
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .tag-ritmo {
+            display: inline-block;
+            background-color: #e6f4f4;
+            color: teal;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 3px 9px;
+            border-radius: 10px;
+            margin: 6px auto;
+        }
+
+        .trecho-leitura {
+            font-style: italic;
+            font-size: 0.84rem;
+            color: #374151;
+            background-color: #f8fafc;
+            border-left: 3px solid teal;
+            padding: 8px 10px;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+            margin: 8px 0;
+        }
+
+        .img-destaque {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .img-card {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .capa-livro {
+            width: 124px;
+            height: 162px;
+            margin: 0 auto 12px auto;
+            border-radius: 8px;
+            padding: 12px 10px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        .capa-livro small {
+            font-size: 0.65rem;
+            color: #ffd166;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 0.6px;
+        }
+
+        .capa-livro strong {
+            font-size: 0.92rem;
+            line-height: 1.25;
+        }
+
+        .capa-livro span {
+            font-size: 0.72rem;
+            opacity: 0.92;
+        }
+
+        .preco-antigo {
+            text-decoration: line-through;
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .preco-atual {
+            color: teal;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 4px 0 10px 0;
+        }
+
+        .btn-acao {
+            background-color: teal;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-acao:hover {
+            background-color: #005f5f;
+        }
+
+        .banner-boas-vindas {
+            background: linear-gradient(rgba(0, 95, 95, 0.82), rgba(47, 79, 79, 0.85)),
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: white;
+            padding: 52px 24px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .banner-boas-vindas h1 {
+            font-size: 2.15rem;
+            margin-bottom: 12px;
+        }
+
+        .banner-boas-vindas p {
+            max-width: 650px;
+            margin: 0 auto 22px auto;
+            font-size: 1.05rem;
+        }
+
+        .btn-amarelo {
+            display: inline-block;
+            background-color: #ffd166;
+            color: #111827;
+            text-decoration: none;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-amarelo:hover {
+            transform: scale(1.03);
+        }
+
+        .lista-ranking {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-ranking {
+            background: white;
+            border: 1px solid #d1e7e7;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ranking-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .thumb-ranking {
+            width: 52px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .num-pos {
+            background-color: teal;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .filtros-genero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn-filtro {
+            background: white;
+            color: teal;
+            border: 2px solid teal;
+            padding: 6px 16px;
+            border-radius: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-filtro.ativo,
+        .btn-filtro:hover {
+            background: teal;
+            color: white;
+        }
+
+        .bloco-texto {
+            text-align: left;
+        }
+
+        .bloco-texto h3 {
+            color: teal;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .bloco-texto p {
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .lista-beneficios {
+            list-style: none;
+            margin: 14px 0 18px 0;
+        }
+
+        .lista-beneficios li {
+            margin-bottom: 8px;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .form-cadastro {
+            max-width: 560px;
+            margin: 0 auto;
+            background: white;
+            padding: 26px;
+            border-radius: 14px;
+            border: 1px solid #d1e7e7;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .campo-grupo {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-weight: bold;
+            font-size: 0.88rem;
+            margin-bottom: 5px;
+            color: teal;
+        }
+
+        .campo-grupo input,
+        .campo-grupo select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .campo-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: #374151;
+            margin-bottom: 16px;
+        }
+
+        .msg-sucesso-form {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        footer {
+            background-color: teal;
+            color: white;
+            text-align: center;
+            padding: 20px 16px;
+            font-size: 0.88rem;
+            margin-top: auto;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #111827;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: none;
+            z-index: 300;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-fundo {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 400;
+        }
+
+        .modal-caixa {
+            background: white;
+            max-width: 440px;
+            width: 100%;
+            border-radius: 14px;
+            padding: 24px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .item-cesta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                position: static;
+                padding: 8px 12px;
+            }
+
+            .link-nav {
+                font-size: 0.68rem;
+                padding: 3px 8px;
+            }
+
+            .banner-boas-vindas {
+                padding: 36px 18px;
+            }
+
+            .banner-boas-vindas h1 {
+                font-size: 1.6rem;
+            }
+
+            .secao-pagina {
+                padding: 22px 16px;
+            }
+
+            .cabecalho-secao h2 {
+                font-size: 1.45rem;
+            }
+
+            .item-ranking {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .item-ranking .btn-acao {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="topo-flex">
+            <a href="#inicio" class="logo">Leia Mais 📚</a>
+            <button type="button" class="btn-cesta" onclick="abrirCesta()">🛒 Minha Cesta (<span id="qtdCesta">0</span>)</button>
+        </div>
+
+        <nav class="menu-navegacao" aria-label="Navegação da página">
+            <a href="#inicio" class="link-nav">1. Início</a>
+            <a href="#promocoes" class="link-nav">2. Promoções</a>
+            <a href="#recomendacoes" class="link-nav">3. Recomendações</a>
+            <a href="#mais-vendidos" class="link-nav">4. Mais Vendidos</a>
+            <a href="#lancamentos" class="link-nav">5. Lançamentos</a>
+            <a href="#generos" class="link-nav">6. Gêneros</a>
+            <a href="#kits" class="link-nav">7. Kits de Leitura</a>
+            <a href="#clube" class="link-nav">8. Clube do Livro</a>
+            <a href="#sobre" class="link-nav">9. Sobre Nós</a>
+            <a href="#cadastro" class="link-nav">10. Criar Conta</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="secao-pagina">
+            <div class="banner-boas-vindas">
+                <h1>Livraria Leia Mais: sua próxima grande história começa aqui.</h1>
+                <p>Descubra trechos inspiradores, ritmos de leitura para cada momento, kits especiais e livros escolhidos para transformar o teu tempo livre.</p>
+                <a href="#promocoes" class="btn-amarelo">Encontrar Minha Próxima Leitura →</a>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <img class="img-card" src="https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&w=500&q=80" alt="Pilha de livros organizados">
+                    <h3 style="color: teal;">Entrega Rápida e Segura</h3>
+                    <p style="font-size: 0.9rem; color: #4b5563; margin-top: 6px;">Embalagem reforçada para que cada livro chegue impecável até à tua estante.</p>
+                </div>
+                <div class="card">
+                    <img class="img-card" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=500&q=80" alt="Estantes de livraria">
+                    <h3 style="color: teal;">Curadoria Especializada</h3>
+                    <p style="font-size: 0.9rem; color: #4b5563; margin-top: 6px;">Indicações claras por ritmo de leitura para não teres dúvida ao escolher.</p>
+                </div>
+                <div class="card">
+                    <img class="img-card" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=500&q=80" alt="Livro aberto com marcador e café">
+                    <h3 style="color: teal;">Marcador Exclusivo Grátis</h3>
+                    <p style="font-size: 0.9rem; color: #4b5563; margin-top: 6px;">Todos os pedidos acompanham um marcador exclusivo da Livraria Leia Mais.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="promocoes" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 2 • Ofertas</span>
+                <h2>Promoções da Semana</h2>
+                <p>Lê um pequeno trecho e aproveita descontos especiais por tempo limitado.</p>
+            </div>
+
+            <img class="banner-secao-img" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=1100&q=80" alt="Livros variados em promoção">
+
+            <div class="grid-4">
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #1e3a8a, #0d9488);">
+                            <small>Fantasia</small>
+                            <strong>O Relógio de Areia</strong>
+                            <span>Mateus Ferraz</span>
+                        </div>
+                        <h3>O Relógio de Areia</h3>
+                        <span class="tag-ritmo">Imersão envolvente</span>
+                        <p class="trecho-leitura">"Quando o ponteiro parou à meia-noite, o silêncio da cidade revelou uma porta que ninguém havia notado."</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 58,90</p>
+                        <p class="preco-atual">R$ 36,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('O Relógio de Areia', 36.90)">Quero ler este</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #7c2d12, #d97706);">
+                            <small>Romance</small>
+                            <strong>As Cartas de Outono</strong>
+                            <span>Camila Nogueira</span>
+                        </div>
+                        <h3>As Cartas de Outono</h3>
+                        <span class="tag-ritmo">Leitura leve e emotiva</span>
+                        <p class="trecho-leitura">"Algumas cartas demoram anos para chegar, mas mudam o dia inteiro quando finalmente são abertas."</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 49,90</p>
+                        <p class="preco-atual">R$ 29,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('As Cartas de Outono', 29.90)">Quero ler este</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #312e81, #6d28d9);">
+                            <small>Suspense</small>
+                            <strong>Sombra na Janela</strong>
+                            <span>Lucas Andrade</span>
+                        </div>
+                        <h3>Sombra na Janela</h3>
+                        <span class="tag-ritmo">Ritmo acelerado</span>
+                        <p class="trecho-leitura">"A chuva batia no vidro há duas horas, mas a silhueta do outro lado da rua não se movia."</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 54,00</p>
+                        <p class="preco-atual">R$ 34,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Sombra na Janela', 34.90)">Quero ler este</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #065f46, #10b981);">
+                            <small>Ficção</small>
+                            <strong>Horizonte de Papel</strong>
+                            <span>Helena Duarte</span>
+                        </div>
+                        <h3>Horizonte de Papel</h3>
+                        <span class="tag-ritmo">Leitura rápida</span>
+                        <p class="trecho-leitura">"Cada página escrita num caderno antigo guardava um plano que parecia impossível naquela época."</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 46,90</p>
+                        <p class="preco-atual">R$ 27,50</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Horizonte de Papel', 27.50)">Quero ler este</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recomendacoes" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 3 • Curadoria</span>
+                <h2>Recomendações da Nossa Equipe</h2>
+                <p>Leituras que os nossos livreiros leram, aprovaram e indicam para começar hoje.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #115e59, #2dd4bf);">
+                            <small>Indicação</small>
+                            <strong>O Jardim das Palavras</strong>
+                            <span>Clara • Livreiro</span>
+                        </div>
+                        <h3>O Jardim das Palavras</h3>
+                        <span class="tag-ritmo">Ótimo para retomar o hábito</span>
+                        <p class="trecho-leitura">"Uma história acolhedora sobre recomeços, amizade e o poder das pequenas escolhas."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 42,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('O Jardim das Palavras', 42.90)">+ Adicionar à Cesta</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #1e40af, #38bdf8);">
+                            <small>Indicação</small>
+                            <strong>Crônicas do Vento Sul</strong>
+                            <span>Rafael • Livreiro</span>
+                        </div>
+                        <h3>Crônicas do Vento Sul</h3>
+                        <span class="tag-ritmo">Aventura intensa</span>
+                        <p class="trecho-leitura">"Impossível largar antes do último capítulo. Cenários marcantes e personagens vivos."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 49,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Crônicas do Vento Sul', 49.90)">+ Adicionar à Cesta</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #831843, #f43f5e);">
+                            <small>Indicação</small>
+                            <strong>Noite de Estrelas</strong>
+                            <span>Beatriz • Livreiro</span>
+                        </div>
+                        <h3>Noite de Estrelas</h3>
+                        <span class="tag-ritmo">Mistério envolvente</span>
+                        <p class="trecho-leitura">"Um enigma leve e cativante, ideal para acompanhar um fim de semana tranquilo."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 38,50</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Noite de Estrelas', 38.50)">+ Adicionar à Cesta</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mais-vendidos" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 4 • Ranking</span>
+                <h2>Mais Vendidos do Mês</h2>
+                <p>Os títulos que mais conquistaram leitores na Leia Mais nas últimas semanas.</p>
+            </div>
+
+            <div class="lista-ranking">
+                <div class="item-ranking">
+                    <div class="ranking-info">
+                        <div class="num-pos">1º</div>
+                        <img class="thumb-ranking" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=200&q=80" alt="Capa de livro de mistério">
+                        <div>
+                            <h3 style="color: teal;">O Mistério da Biblioteca Antiga</h3>
+                            <p style="font-size: 0.85rem; color: #6b7280;">Daniela Rocha • Suspense • 1.240 exemplares vendidos</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-acao" style="width: auto;" onclick="adicionarLivro('O Mistério da Biblioteca Antiga', 44.90)">R$ 44,90 • Comprar</button>
+                </div>
+
+                <div class="item-ranking">
+                    <div class="ranking-info">
+                        <div class="num-pos">2º</div>
+                        <img class="thumb-ranking" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=80" alt="Livro de drama">
+                        <div>
+                            <h3 style="color: teal;">A Última Estação de Trem</h3>
+                            <p style="font-size: 0.85rem; color: #6b7280;">Henrique Silva • Drama • 980 exemplares vendidos</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-acao" style="width: auto;" onclick="adicionarLivro('A Última Estação de Trem', 39.90)">R$ 39,90 • Comprar</button>
+                </div>
+
+                <div class="item-ranking">
+                    <div class="ranking-info">
+                        <div class="num-pos">3º</div>
+                        <img class="thumb-ranking" src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=200&q=80" alt="Livro de fantasia">
+                        <div>
+                            <h3 style="color: teal;">O Segredo das Marés</h3>
+                            <p style="font-size: 0.85rem; color: #6b7280;">Mariana Costa • Fantasia • 845 exemplares vendidos</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-acao" style="width: auto;" onclick="adicionarLivro('O Segredo das Marés', 47.00)">R$ 47,00 • Comprar</button>
+                </div>
+
+                <div class="item-ranking">
+                    <div class="ranking-info">
+                        <div class="num-pos">4º</div>
+                        <img class="thumb-ranking" src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=200&q=80" alt="Livro de desenvolvimento pessoal">
+                        <div>
+                            <h3 style="color: teal;">Hábitos de uma Mente Leve</h3>
+                            <p style="font-size: 0.85rem; color: #6b7280;">Dr. Tiago Mendes • Desenvolvimento • 790 exemplares vendidos</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-acao" style="width: auto;" onclick="adicionarLivro('Hábitos de uma Mente Leve', 35.90)">R$ 35,90 • Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="lancamentos" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 5 • Novidades</span>
+                <h2>Acabaram de Chegar</h2>
+                <p>Garanta os lançamentos mais aguardados e começa a ler antes de todo o mundo.</p>
+            </div>
+
+            <img class="banner-secao-img" src="https://images.unsplash.com/photo-1526243798296-60c373037020?auto=format&fit=crop&w=1100&q=80" alt="Novidades literárias na estante">
+
+            <div class="grid-4">
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #0f766e, #0284c7);">
+                            <small>Lançamento</small>
+                            <strong>Além da Neblina</strong>
+                            <span>Sofia Martins</span>
+                        </div>
+                        <h3>Além da Neblina</h3>
+                        <span class="tag-ritmo">Capa dura • 320 págs.</span>
+                        <p class="trecho-leitura">"Na manhã em que o farol apagou, todos descobriram que o porto guardava mais segredos que o mar."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 54,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Além da Neblina', 54.90)">+ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #991b1b, #d97706);">
+                            <small>Lançamento</small>
+                            <strong>Fogo e Cinzas</strong>
+                            <span>Pedro Almeida</span>
+                        </div>
+                        <h3>Fogo e Cinzas</h3>
+                        <span class="tag-ritmo">Com pôster exclusivo</span>
+                        <p class="trecho-leitura">"Das cinzas de uma promessa quebrada nasce a coragem de escrever uma nova história."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 59,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Fogo e Cinzas', 59.90)">+ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #3f6212, #0d9488);">
+                            <small>Lançamento</small>
+                            <strong>Verde Urbano</strong>
+                            <span>Laura Vieira</span>
+                        </div>
+                        <h3>Verde Urbano</h3>
+                        <span class="tag-ritmo">Guia ilustrado • Leitura leve</span>
+                        <p class="trecho-leitura">"Pequenos cantos verdes transformam rotinas corridas em pausas cheias de calma."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 48,00</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Verde Urbano', 48.00)">+ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #4c1d95, #be185d);">
+                            <small>Lançamento</small>
+                            <strong>Ecos do Amanhã</strong>
+                            <span>Gabriel Torres</span>
+                        </div>
+                        <h3>Ecos do Amanhã</h3>
+                        <span class="tag-ritmo">Ficção científica</span>
+                        <p class="trecho-leitura">"A primeira mensagem vinda do futuro não falava de máquinas, mas de escolhas humanas."</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 52,00</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Ecos do Amanhã', 52.00)">+ Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="generos" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 6 • Catálogo</span>
+                <h2>Explore por Gênero</h2>
+                <p>Filtre os livros de acordo com o estilo de leitura que mais combina contigo.</p>
+            </div>
+
+            <div class="filtros-genero">
+                <button type="button" class="btn-filtro ativo" onclick="filtrarGenero('todos', this)">Todos</button>
+                <button type="button" class="btn-filtro" onclick="filtrarGenero('fantasia', this)">Fantasia</button>
+                <button type="button" class="btn-filtro" onclick="filtrarGenero('romance', this)">Romance</button>
+                <button type="button" class="btn-filtro" onclick="filtrarGenero('suspense', this)">Suspense</button>
+            </div>
+
+            <div class="grid-3" id="listaGeneros">
+                <div class="card item-genero" data-genero="fantasia">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #1e3a8a, #06b6d4);">
+                            <small>Fantasia</small>
+                            <strong>A Espada de Cristal</strong>
+                            <span>412 págs.</span>
+                        </div>
+                        <h3>A Espada de Cristal</h3>
+                        <span class="tag-ritmo">Leitura média • Fantasia</span>
+                        <p style="font-size: 0.85rem; color: #6b7280; margin: 6px 0;">412 páginas de reinos, alianças e magia.</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 41,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('A Espada de Cristal', 41.90)">+ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="card item-genero" data-genero="romance">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #9d174d, #f97316);">
+                            <small>Romance</small>
+                            <strong>Encontro em Lisboa</strong>
+                            <span>298 págs.</span>
+                        </div>
+                        <h3>Encontro em Lisboa</h3>
+                        <span class="tag-ritmo">Leitura rápida • Romance</span>
+                        <p style="font-size: 0.85rem; color: #6b7280; margin: 6px 0;">298 páginas para ler num fim de semana.</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 36,00</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Encontro em Lisboa', 36.00)">+ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="card item-genero" data-genero="suspense">
+                    <div>
+                        <div class="capa-livro" style="background: linear-gradient(135deg, #1e1b4b, #7e22ce);">
+                            <small>Suspense</small>
+                            <strong>O Quarto Fechado</strong>
+                            <span>340 págs.</span>
+                        </div>
+                        <h3>O Quarto Fechado</h3>
+                        <span class="tag-ritmo">Ritmo acelerado • Suspense</span>
+                        <p style="font-size: 0.85rem; color: #6b7280; margin: 6px 0;">340 páginas cheias de pistas e reviravoltas.</p>
+                    </div>
+                    <div>
+                        <p class="preco-atual">R$ 39,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('O Quarto Fechado', 39.90)">+ Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kits" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 7 • Combos</span>
+                <h2>Kits para Maratonar a Leitura</h2>
+                <p>Combinações pensadas para embalar várias leituras seguidas com economia.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <img class="img-card" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=500&q=80" alt="Kit leitura de fim de semana">
+                        <h3>Kit Fim de Semana Aconchegante</h3>
+                        <span class="tag-ritmo">2 livros • Romance e Ficção</span>
+                        <p style="font-size: 0.86rem; color: #4b5563; margin: 8px 0;">Inclui <em>As Cartas de Outono</em> + <em>Horizonte de Papel</em> + 2 marcadores.</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 77,40</p>
+                        <p class="preco-atual">R$ 52,00</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Kit Fim de Semana Aconchegante', 52.00)">Adicionar Kit</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <img class="img-card" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=500&q=80" alt="Kit mistério e suspense">
+                        <h3>Kit Noites de Mistério</h3>
+                        <span class="tag-ritmo">2 livros • Suspense</span>
+                        <p style="font-size: 0.86rem; color: #4b5563; margin: 8px 0;">Inclui <em>Sombra na Janela</em> + <em>O Quarto Fechado</em> para quem ama enigmas.</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 93,90</p>
+                        <p class="preco-atual">R$ 64,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Kit Noites de Mistério', 64.90)">Adicionar Kit</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <img class="img-card" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=500&q=80" alt="Kit fantasia e aventura">
+                        <h3>Kit Mundos e Aventuras</h3>
+                        <span class="tag-ritmo">2 livros • Fantasia</span>
+                        <p style="font-size: 0.86rem; color: #4b5563; margin: 8px 0;">Inclui <em>O Relógio de Areia</em> + <em>A Espada de Cristal</em> com desconto especial.</p>
+                    </div>
+                    <div>
+                        <p class="preco-antigo">De R$ 99,80</p>
+                        <p class="preco-atual">R$ 69,90</p>
+                        <button type="button" class="btn-acao" onclick="adicionarLivro('Kit Mundos e Aventuras', 69.90)">Adicionar Kit</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clube" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 8 • Assinatura</span>
+                <h2>Clube do Livro Leia Mais</h2>
+                <p>Cria uma rotina de leitura todo mês com curadoria especial.</p>
+            </div>
+
+            <div class="grid-2">
+                <img class="img-destaque" src="https://images.unsplash.com/photo-1529158062015-cad636e205a0?auto=format&fit=crop&w=800&q=80" alt="Leitura e conversa em grupo">
+                <div class="bloco-texto">
+                    <h3>Um novo livro à tua espera todos os meses</h3>
+                    <p>Manter o hábito de ler fica muito mais fácil quando tens sempre uma história nova preparada para ti.</p>
+                    <ul class="lista-beneficios">
+                        <li>✔ 1 livro em edição especial de capa dura</li>
+                        <li>✔ Marcador e guia com perguntas para refletir</li>
+                        <li>✔ Frete grátis na assinatura mensal</li>
+                        <li>✔ 15% de desconto em outros livros no site</li>
+                    </ul>
+                    <button type="button" class="btn-acao" style="max-width: 280px;" onclick="adicionarLivro('Assinatura Clube Leia Mais (1º mês)', 59.90)">Assinar por R$ 59,90/mês</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 9 • Nossa História</span>
+                <h2>Sobre a Livraria Leia Mais</h2>
+                <p>Nascida da paixão pelos livros e da vontade de aproximar boas histórias dos leitores.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="bloco-texto">
+                    <h3>Mais de 10 anos incentivando a leitura</h3>
+                    <p>A <strong>Leia Mais</strong> começou como uma pequena livraria de bairro com apenas três estantes e o sonho de fazer cada pessoa encontrar o livro certo no momento certo.</p>
+                    <p>Cada pedido é embalado com cuidado para que o ato de abrir a caixa e começar a ler seja um momento especial do teu dia.</p>
+                </div>
+                <img class="img-destaque" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="Corredor principal da livraria Leia Mais">
+            </div>
+        </section>
+
+        <section id="cadastro" class="secao-pagina">
+            <div class="cabecalho-secao">
+                <span>Seção 10 • Conta</span>
+                <h2>Crie sua Conta na Leia Mais</h2>
+                <p>Cadastre-se gratuitamente para guardar favoritos, acompanhar pedidos e ganhar 10% OFF na primeira compra.</p>
+            </div>
+
+            <img class="banner-secao-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1100&q=80" alt="Caderno e caneta para cadastro de leitor">
+
+            <form class="form-cadastro" onsubmit="enviarCadastro(event)">
+                <div class="campo-grupo">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="senha">Crie uma Senha</label>
+                    <input type="password" id="senha" minlength="6" placeholder="Mínimo de 6 caracteres" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="generoFav">Seu Gênero Literário Favorito</label>
+                    <select id="generoFav">
+                        <option value="fantasia">Fantasia e Ficção</option>
+                        <option value="romance">Romance e Drama</option>
+                        <option value="suspense">Suspense e Mistério</option>
+                        <option value="desenvolvimento">Desenvolvimento Pessoal</option>
+                        <option value="classicos">Clássicos</option>
+                    </select>
+                </div>
+
+                <label class="campo-check">
+                    <input type="checkbox" id="novidades" checked>
+                    Quero receber trechos, recomendações e cupons por e-mail.
+                </label>
+
+                <button type="submit" class="btn-acao">Criar Minha Conta Grátis</button>
+
+                <div id="msgSucesso" class="msg-sucesso-form">
+                    🎉 Conta criada com sucesso! Usa o cupom <strong>BEMVINDO10</strong> na tua primeira compra.
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Livraria Leia Mais 📚 — Todos os direitos reservados.</p>
+    </footer>
+
+    <div id="toast" class="toast">Livro adicionado à cesta!</div>
+
+    <div id="modalCesta" class="modal-fundo" onclick="fecharCestaFundo(event)">
+        <div class="modal-caixa">
+            <h2 style="color: teal; margin-bottom: 12px;">🛒 Sua Cesta</h2>
+            <div id="itensCesta"></div>
+            <p id="totalCesta" style="font-weight: bold; color: teal; font-size: 1.15rem; margin: 14px 0;"></p>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn-acao" onclick="finalizarCompra()">Finalizar Pedido</button>
+                <button type="button" class="btn-filtro" onclick="fecharCesta()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cesta = [];
+
+        function adicionarLivro(titulo, preco) {
+            cesta.push({ titulo, preco });
+            atualizarBadge();
+            mostrarToast(`"${titulo}" adicionado à cesta!`);
+        }
+
+        function atualizarBadge() {
+            document.getElementById('qtdCesta').textContent = cesta.length;
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensagem;
+            toast.style.display = 'block';
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2500);
+        }
+
+        function abrirCesta() {
+            const container = document.getElementById('itensCesta');
+            const totalEl = document.getElementById('totalCesta');
+            container.innerHTML = '';
+
+            if (cesta.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280;">Sua cesta está vazia.</p>';
+                totalEl.textContent = 'Total: R$ 0,00';
+            } else {
+                let soma = 0;
+                cesta.forEach((item, index) => {
+                    soma += item.preco;
+                    const div = document.createElement('div');
+                    div.className = 'item-cesta';
+                    div.innerHTML = `
+                        <span>${item.titulo} — <strong>R$ ${item.preco.toFixed(2).replace('.', ',')}</strong></span>
+                        <button type="button" style="border:none; background:none; color:#dc2626; cursor:pointer; font-weight:bold;" onclick="removerItem(${index})">Remover</button>
+                    `;
+                    container.appendChild(div);
+                });
+                totalEl.textContent = `Total: R$ ${soma.toFixed(2).replace('.', ',')}`;
+            }
+
+            document.getElementById('modalCesta').style.display = 'flex';
+        }
+
+        function removerItem(index) {
+            cesta.splice(index, 1);
+            atualizarBadge();
+            abrirCesta();
+        }
+
+        function fecharCesta() {
+            document.getElementById('modalCesta').style.display = 'none';
+        }
+
+        function fecharCestaFundo(event) {
+            if (event.target.id === 'modalCesta') {
+                fecharCesta();
+            }
+        }
+
+        function finalizarCompra() {
+            if (cesta.length === 0) {
+                mostrarToast('Adicione pelo menos um livro antes de finalizar.');
+                return;
+            }
+            cesta = [];
+            atualizarBadge();
+            fecharCesta();
+            mostrarToast('Pedido realizado com sucesso! Obrigado por comprar na Leia Mais.');
+        }
+
+        function filtrarGenero(genero, botao) {
+            document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('ativo'));
+            botao.classList.add('ativo');
+
+            document.querySelectorAll('.item-genero').forEach(card => {
+                if (genero === 'todos' || card.dataset.genero === genero) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function enviarCadastro(event) {
+            event.preventDefault();
+            document.getElementById('msgSucesso').style.display = 'block';
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
